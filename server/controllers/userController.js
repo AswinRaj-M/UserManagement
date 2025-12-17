@@ -32,7 +32,7 @@ export const registerUser = async(req,res) =>{
       token : generateToken(user._id)
     })
   } catch (error) {
-    console.log("error from the user register : ",error.message)
+    console.error("error from the user register : ",error.message)
     res.status(500).json({
       message : "Server Error",
       error : error.message
@@ -66,4 +66,32 @@ export const loginUser= async(req,res) =>{
   }
 }
 
-export default {registerUser,loginUser} 
+export const updateProfile =async(req,res)=>{
+    try {
+      const user  = await User.findById(req.user._id)
+      if(!user) return res.status(404).json({message : "User is not found"})
+
+      user.name = req.user.name || user.name
+      user.email = req.user.email || user.email
+      
+      if(req.file && req.file.path){
+        user.profileImage = req.file.path
+      }
+
+      const updateUser = await user.save()
+
+      res.status(200).json({
+        _id : updateUser._id,
+        name : updateUser.name,
+        email : updateUser.email,
+        profileImage : updateUser.profileImage,
+        token : generateToken(updateUser._id)
+      })
+    } catch (error) {
+      console.error("Error is from the updateProfile",error.message)
+      res.status(500).json({
+        message : "Server Error",
+        error: error.message
+      })
+    }
+}
