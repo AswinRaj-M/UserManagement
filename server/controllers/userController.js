@@ -12,16 +12,24 @@ const generateToken = (id,role = "user") =>{
 };
 
 export const registerUser = async(req,res) =>{
+
+
   try {
     const {name ,email,password} = req.body
 
-    const existUser = await User.findOne({email})
-    if(existUser)return res.status(400).json({message : "The user is already exists"})
+    if(!name ||!email || !password ){
+      return res.status(400).json({message : "all fields are required"})
+    }
+    const emailLower = email.toLowerCase()
+    const existUser = await User.findOne({email : emailLower})
+    if(existUser){
+      return res.status(400).json({message : "The user is already exists"})
+    }
 
     const hashedPassword  = await bcrypt.hash(password,10)
     const user = await User.create({
       name,
-      email,
+      email : emailLower,
       password : hashedPassword
     })
 

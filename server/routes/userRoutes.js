@@ -9,6 +9,6 @@ router.post('/register',registerUser);
 router.post('/login',loginUser);
 
 
-router.put('/profile',protect,upload.single('profileImage',updateProfile))
+router.put('/profile',protect,upload.single('profileImage'),updateProfile)
 
 export default router 
