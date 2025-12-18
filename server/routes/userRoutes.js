@@ -8,6 +8,7 @@ const router = express.Router()
 router.post('/register',registerUser);
 router.post('/login',loginUser);
 
+
 router.put('/profile',protect,upload.single('profileImage',updateProfile))
 
 export default router 

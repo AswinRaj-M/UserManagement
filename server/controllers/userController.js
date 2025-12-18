@@ -66,13 +66,15 @@ export const loginUser= async(req,res) =>{
   }
 }
 
+
+
 export const updateProfile =async(req,res)=>{
     try {
       const user  = await User.findById(req.user._id)
       if(!user) return res.status(404).json({message : "User is not found"})
 
-      user.name = req.user.name || user.name
-      user.email = req.user.email || user.email
+      user.name = req.body.name || user.name
+      user.email = req.body.email || user.email
       
       if(req.file && req.file.path){
         user.profileImage = req.file.path
