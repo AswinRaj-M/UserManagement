@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { registerUser } from "../features/user/userSlice.js";
 import {useDispatch, useSelector} from 'react-redux'
+import { useNavigate } from "react-router-dom";
 
 const Register = ()=>{
   const dispatch = useDispatch()
-  const {loading, error} = useSelector(state => state.user) 
+  const navigate = useNavigate()
+  const {loading, error , success } = useSelector(state => state.user) 
  
   const [formData,setFormData] = useState({
     name : "",
@@ -15,6 +17,12 @@ const Register = ()=>{
   const handelChange = (e)=>{
     setFormData({...formData, [e.target.name] : e.target.value})
   }
+
+  useEffect(()=>{
+    if(success){
+      navigate('/login')
+    }
+  },[success])
 
   
   const handleSubmit = (e)=>{

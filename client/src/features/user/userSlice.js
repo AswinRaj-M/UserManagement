@@ -2,6 +2,11 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { registerUserAPI,loginUserAPI } from "../../services/userApi.js";
 
 
+
+const userFromStorage = localStorage.getItem("userInfo")
+ ? JSON.parse(localStorage.getItem("userInfo"))
+ : null;
+
 export const registerUser = createAsyncThunk(
   "user/register",
   async (data, thunkAPI) => {
@@ -35,9 +40,10 @@ export const loginUser = createAsyncThunk(
 const userSlice = createSlice({
   name : "user",
   initialState : {
-    userInfo : null,
+    userInfo : userFromStorage,
     loading : false,
-    error : null
+    error : null,
+    success: false
   },
   reducers : {
     logoutUser : (state) =>{
@@ -53,7 +59,7 @@ const userSlice = createSlice({
 
     .addCase(registerUser.fulfilled,(state,action) =>{
       state.loading = false 
-      state.userInfo = action.payload
+      state.success = true
     })
 
     .addCase(registerUser.rejected,(state,action)=>{
@@ -71,6 +77,11 @@ const userSlice = createSlice({
     .addCase(loginUser.fulfilled,(state,action)=>{
       state.loading = false
       state.userInfo = action.payload
+
+      localStorage.setItem(
+        "userInfo",
+        JSON.stringify(action.payload)
+      )
     })
 
     .addCase(loginUser.rejected, (state,action)=>{
