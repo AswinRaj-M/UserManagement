@@ -1,66 +1,72 @@
 import { useEffect, useState } from "react";
 import { registerUser } from "../features/user/userSlice.js";
-import {useDispatch, useSelector} from 'react-redux'
-import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
 
-const Register = ()=>{
+const Register = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const {loading, error , success } = useSelector(state => state.user) 
- 
-  const [formData,setFormData] = useState({
-    name : "",
-    email : "",
-    password : ""
+  const { loading, error, success } = useSelector(state => state.user)
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: ""
   })
 
-  const handelChange = (e)=>{
-    setFormData({...formData, [e.target.name] : e.target.value})
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  useEffect(()=>{
-    if(success){
+  useEffect(() => {
+    if (success) {
       navigate('/login')
     }
-  },[success])
+  }, [success, navigate])
 
-  
-  const handleSubmit = (e)=>{
-    e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault()
     dispatch(registerUser(formData))
   }
 
   return (
-    <>
-    <form onSubmit={handleSubmit}>
-      <h2>Register</h2>
+    <div className="register-container">
+      <form className="register-card" onSubmit={handleSubmit}>
 
-      <input 
-        type="text"
-        name="name"
-        placeholder="Name"
-        onChange={handelChange}
-       />
+        <h2 className="register-heading">Create Account</h2>
+        <p className="register-subtext">create an account</p>
 
-       <input
-         type="text"
-         name="email"
-         placeholder="Email"
-         onChange={handelChange}
-       />
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          className="register-input"
+          onChange={handleChange}
+        />
 
-       <input
-        type="password"
-        name="password"
-        placeholder="Password"
-        onChange={handelChange}
-      />
+        <input
+          type="text"
+          name="email"
+          placeholder="Email"
+          className="register-input"
+          onChange={handleChange}
+        />
 
-      <button type="submit"> {loading ? "Registering..." : "Register"}</button>
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          className="register-input"
+          onChange={handleChange}
+        />
+        <p className="register-subtext">You already have an account ? <Link to="/login">Login</Link></p>
+        <button type="submit" className="register-btn">
+          {loading ? "Registering..." : "Register"}
+        </button>
 
-      {error && <p style={{color : "red"}}>{error}</p>}
-    </form>   
-    </>
+        {error && <p className="register-error">{error}</p>}
+      </form>
+    </div>
   )
 }
 

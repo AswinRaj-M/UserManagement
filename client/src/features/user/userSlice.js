@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { registerUserAPI,loginUserAPI } from "../../services/userApi.js";
+import { registerUserAPI,loginUserAPI,updateProfileApi } from "../../services/userApi.js";
+import { data } from "react-router-dom";
 
 
 
@@ -27,6 +28,7 @@ export const loginUser = createAsyncThunk(
   async (data,thunkAPI) =>{
     try {
       const response = await loginUserAPI(data)
+      console.log('response:',response.data)
       return response.data
     } catch (error) {
       return thunkAPI.rejectWithValue(
@@ -35,6 +37,22 @@ export const loginUser = createAsyncThunk(
     }
   }
 )
+
+export const updateProfile = createAsyncThunk(
+  'user/updateProfile',
+  async (formData, thunkAPI) => {
+    try {
+      const token = thunkAPI.getState().user.userInfo.token
+      const response = await updateProfileApi(formData, token)
+      return response.data
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || "update failed"
+      )
+    }
+  }
+)
+
 
 
 const userSlice = createSlice({
@@ -57,7 +75,7 @@ const userSlice = createSlice({
       state.loading = true
     })
 
-    .addCase(registerUser.fulfilled,(state,action) =>{
+    .addCase(registerUser.fulfilled,(state) =>{
       state.loading = false 
       state.success = true
     })
@@ -87,6 +105,16 @@ const userSlice = createSlice({
     .addCase(loginUser.rejected, (state,action)=>{
       state.loading = false
       state.error = action.payload
+    })
+
+    .addCase(updateProfile.pending,(state,action)=>{
+      state.loading = true
+    })
+
+    .addCase(updateProfile.fulfilled,(state,action)=>{
+      state.loading = false
+      state.userInfo = action.payload
+      localStorage.setItem('userInfo',JSON.stringify(action.payload))
     })
   }
 })
