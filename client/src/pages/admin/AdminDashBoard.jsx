@@ -1,30 +1,41 @@
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
-import { adminLogout, deleteUser, fetchUsers } from '../../features/admin/adminSlice.js'
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import {
+  adminLogout,
+  deleteUser,
+  fetchUsers,
+} from "../../features/admin/adminSlice.js";
 
 function AdminDashBoard() {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const { users , loading} = useSelector(state => state.admin)
+  const { users, loading } = useSelector((state) => state.admin);
 
   useEffect(() => {
-    dispatch(fetchUsers())
-  }, [dispatch])
+    dispatch(fetchUsers());
+  }, [dispatch]);
 
   const handleLogout = () => {
-    dispatch(adminLogout())
-    localStorage.removeItem('adminInfo')
-    navigate('/admin/login')
-  }
+    dispatch(adminLogout());
+    localStorage.removeItem("adminInfo");
+    navigate("/admin/login");
+  };
 
   return (
     <div className="admin-dashboard">
       <div className="admin-header">
         <h2 className="admin-title">Admin Dashboard</h2>
-        <button className="admin-create" onClick={()=> navigate('/admin/create-user')}>Create User</button>
-        <button className="admin-logout" onClick={handleLogout}>Logout</button>
+        <button
+          className="admin-create"
+          onClick={() => navigate("/admin/create-user")}
+        >
+          Create User
+        </button>
+        <button className="admin-logout" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
 
       <div className="admin-table-wrapper">
@@ -38,7 +49,7 @@ function AdminDashBoard() {
           </thead>
 
           <tbody>
-            {users?.map(user => (
+            {users?.map((user) => (
               <tr key={user._id}>
                 <td>{user.name}</td>
                 <td>{user.email}</td>
@@ -63,7 +74,7 @@ function AdminDashBoard() {
         </table>
       </div>
     </div>
-  )
+  );
 }
 
-export default AdminDashBoard
+export default AdminDashBoard;
