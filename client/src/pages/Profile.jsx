@@ -11,12 +11,14 @@ function Profile() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password , setPassword] = useState("")
   const [profileImage, setProfileImage] = useState(null);
 
   useEffect(() => {
     if (userInfo) {
-      setName(userInfo.name || "");
-      setEmail(userInfo.email || "");
+      setName(userInfo.name||"");
+      setEmail(userInfo.email||"");
+      setPassword("")
     }
   }, [userInfo]);
 
@@ -26,6 +28,7 @@ function Profile() {
     const formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
+    formData.append('password',password);
     formData.append("token", userInfo.token);
     if (profileImage) {
       formData.append("profileImage", profileImage);
@@ -63,6 +66,14 @@ function Profile() {
             className="profile-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            className="profile-input"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
 
           <input

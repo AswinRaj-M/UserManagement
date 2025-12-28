@@ -14,9 +14,9 @@ export const adminLogin = async(req,res) =>{
   try {
     const {email,password} = req.body
 
-    if(email !== process.env.ADMIN_EMAIL)return res.status(401).json({message : "Invalid email"})
+    if(email !== process.env.ADMIN_EMAIL)return res.status(400).json({message : "Invalid email"})
 
-    if(password !== process.env.ADMIN_PASSWORD) return res.status(401).json({message : "Invalid Password"})
+    if(password !== process.env.ADMIN_PASSWORD) return res.status(400).json({message : "Invalid Password"})
     
     res.status(200).json({
       message : "Admin loged In Succesfully",
@@ -50,7 +50,7 @@ export const getAllUsers = async(req,res) =>{
 
 export const createUser = async(req,res)=>{
   try {
-    const {email,password} = req.body;
+    const {name, email,password} = req.body;
     
     const existUser = await User.findOne({email})
     if(existUser) return res.status(401).json({message : "User is already existed"})
@@ -77,12 +77,12 @@ export const createUser = async(req,res)=>{
 
 export const updateUser = async(req,res) =>{
   try {
-    const user = User.findById(req.params.id)
+    const user = await User.findById(req.params.id)
 
     if(!user) return res.status(404).json({message : "user not found"})
 
     user.name = req.body.name || user.name
-    user.email = req.body.email || user.name
+    user.email = req.body.email || user.email
 
     if(req.body.password){
       user.password = await bcrypt.hash(req.body.password,10)

@@ -85,10 +85,14 @@ export const updateProfile =async(req,res)=>{
 
       user.name = req.body.name || user.name
       user.email = req.body.email || user.email
+      if(req.body.password){
+        user.password = await bcrypt.hash(req.body.password,10)
+      }
       
       if(req.file && req.file.path){
         user.profileImage = req.file.path
       }
+    
 
       const updateUser = await user.save()
 
@@ -96,6 +100,7 @@ export const updateProfile =async(req,res)=>{
         _id : updateUser._id,
         name : updateUser.name,
         email : updateUser.email,
+        password : updateUser.password,
         profileImage : updateUser.profileImage,
         token : generateToken(updateUser._id)
       })
