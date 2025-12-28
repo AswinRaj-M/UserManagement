@@ -10,6 +10,8 @@ const generateAdminToken = ()=>{
  )
 };
 
+
+
 export const adminLogin = async(req,res) =>{
   try {
     const {email,password} = req.body
@@ -48,6 +50,12 @@ export const getAllUsers = async(req,res) =>{
   }
 }
 
+const invalidPassword = (password) =>{
+  const regex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/;
+  return regex.test(password)
+}
+
+
 export const createUser = async(req,res)=>{
   try {
     const {name, email,password} = req.body;
@@ -55,7 +63,12 @@ export const createUser = async(req,res)=>{
     const existUser = await User.findOne({email})
     if(existUser) return res.status(401).json({message : "User is already existed"})
 
-    
+       if(!invalidPassword(password)){
+      return res.status(400).json({
+        message : "Password must be at least 8 characters long and include a number and a special character",
+      })
+    }
+
     const hashedPassword = await bcrypt.hash(password,10)
 
     const user = await User.create({

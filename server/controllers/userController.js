@@ -11,6 +11,12 @@ const generateToken = (id,role = "user") =>{
   );
 };
 
+
+const invalidPassword = (password) =>{
+  const regex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/;
+  return regex.test(password)
+}
+
 export const registerUser = async(req,res) =>{
 
 
@@ -20,6 +26,14 @@ export const registerUser = async(req,res) =>{
     if(!name ||!email || !password ){
       return res.status(400).json({message : "all fields are required"})
     }
+
+    
+    if(!invalidPassword(password)){
+      return res.status(400).json({
+        message : "Password must be at least 8 characters long and include a number and a special character",
+      })
+    }
+
     const emailLower = email.toLowerCase()
     const existUser = await User.findOne({email : emailLower})
     if(existUser){

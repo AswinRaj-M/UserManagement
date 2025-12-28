@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { createUser } from '../../features/admin/adminSlice.js'
 
 function AdminCreateUser() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  const {error} = useSelector(state => state.admin)
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -23,6 +25,8 @@ function AdminCreateUser() {
     <div className="admin-create-container">
       <div className="admin-create-card">
         <h2 className="admin-create-heading">Create User</h2>
+
+        {error && <p style={{color : "red"}}>{error}</p>}
 
         <form className="admin-create-form" onSubmit={handleSubmit}>
           <input

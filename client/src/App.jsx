@@ -2,7 +2,7 @@ import {BrowserRouter , Routes ,Route} from 'react-router-dom'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Home from './pages/Home.jsx'
-import {AdminProtectedRoutes, UserProtectedRoutes} from './components/ProtectedRoutes.jsx'
+import {AdminProtectedRoutes, PublicRoutes, UserProtectedRoutes} from './components/ProtectedRoutes.jsx'
 import Profile from './pages/Profile.jsx'
 import AdminLogin from './pages/admin/AdminLogin.jsx'
 import AdminDashBoard from './pages/admin/AdminDashBoard.jsx'
@@ -14,10 +14,13 @@ import AdminCreateUser from './pages/admin/AdminCreateUser.jsx'
 function App(){
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Register/>}/>
+      <Routes>  
+        <Route element={<PublicRoutes/>}>
+          <Route path='/' element={<Login/>}/>
         <Route path='/register' element={<Register/>}/>
         <Route path='/login' element={<Login/>}/>
+        </Route>
+      
 
         <Route element={<UserProtectedRoutes/>}>
         <Route path='/home' element={<Home/>}/>

@@ -40,7 +40,8 @@ export const createUser = createAsyncThunk(
       const response = await createUserAPI(data,token)
       return response.data
     } catch (error) {
-      return thunkAPI.rejectWithValue("Create User Failed")
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || "Create User Failed")
     }
   }
 )
@@ -169,7 +170,7 @@ const adminSlice = createSlice({
 
       .addCase(createUser.rejected,(state,action)=>{
         state.loading = false
-        state.error = action.error.message
+        state.error = action.payload
       })
   },
 })
