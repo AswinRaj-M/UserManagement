@@ -17,6 +17,12 @@ const invalidPassword = (password) =>{
   return regex.test(password)
 }
 
+const invalidEmail = (email)=>{
+  const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net|edu|gov)$/
+  return regex.test(email)
+
+}
+
 export const registerUser = async(req,res) =>{
 
 
@@ -27,6 +33,11 @@ export const registerUser = async(req,res) =>{
       return res.status(400).json({message : "all fields are required"})
     }
 
+    if(!invalidEmail(email)){
+      return res.status(400).json({
+        message : "Enter An Proper Email Structure"
+      })
+    }
     
     if(!invalidPassword(password)){
       return res.status(400).json({
